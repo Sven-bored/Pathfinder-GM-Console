@@ -133,7 +133,8 @@ details.npc p{margin:4px 0}
 .c.on{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal),0 8px 24px #0003;transform:translateX(4px)}
 .c.ko{opacity:.7}.c.dead{opacity:.45}
 .c .ini{width:48px;text-align:center;font-weight:700;font-size:19px;padding:2px;min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
-.cn{flex:1 1 140px;line-height:1.2}
+.cn{flex:1 1 140px;min-width:0;line-height:1.2}
+.cn .stt{white-space:normal}
 .nm{font-size:16px}.tag{font-size:12px;padding:1px 7px;border-radius:99px;background:var(--line);white-space:nowrap}
 .tag.fo{background:light-dark(#f6dcdc,#4a1d22)}.tag.s{background:var(--tealbg)}.tag.w{background:light-dark(#fbe7c6,#4a3410)}
 .stt{font-size:13px;color:var(--mute);white-space:nowrap}.cn .stt{display:block}
@@ -151,6 +152,7 @@ details.npc p{margin:4px 0}
 .d.u{background:transparent}.d.x{border-style:dashed;border-color:var(--mute);background:transparent;opacity:.5}
 .r{width:22px;height:22px;margin-left:4px;border-radius:50%;border:2px solid var(--warnc);background:var(--warnc);padding:0;cursor:pointer}.r.u{background:transparent}
 .cnd{display:flex;flex-wrap:wrap;gap:4px;align-items:center;flex:0 1 auto}
+.c .cnd:has(.cc){order:9;flex:1 0 100%;padding-left:56px}
 .conds{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .cc{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:99px;padding:0 4px 0 10px;font-size:14px;background:var(--bg)}
 .cc b{font-variant-numeric:tabular-nums;min-width:12px;text-align:center}
@@ -160,7 +162,7 @@ details.npc p{margin:4px 0}
 .fsec>summary{cursor:pointer;font:700 16px Cinzel,Georgia,serif;padding:4px 0}
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .fg label{display:flex;flex-direction:column;font-size:13px;color:var(--mute)}
-.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.stabs .btn[aria-pressed=true]{background:var(--wine);color:#f7eef1;border-color:var(--wine)}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.stabs .btn{padding:5px 8px;font-size:14px}.stabs:has(.btn+.btn+.btn+.btn){gap:4px}.stabs .btn[aria-pressed=true]{background:var(--wine);color:#f7eef1;border-color:var(--wine)}
 .fl{font-size:14px;max-height:240px;overflow:auto;margin:0;padding-left:18px}
 .fl li{margin:2px 0}.fl .w{color:var(--warnc);font-weight:600}
 .cref dt{font-weight:700;margin-top:6px}.cref dd{margin:0 0 4px;font-size:15px}
@@ -655,7 +657,7 @@ function playView(s){
  return `<div class="split l"><aside class="stick"><h2>Scenes</h2>${list}${loose.length?`<h2 style="margin-top:16px">Other encounters</h2>${loose.map(encRow).join('')}`:''}</aside>
  <section>${mainCol}</section>
  <aside class="stick"><article class="card"><div class="ch"><h3>Map</h3><button class="btn${tvMode==='karte'?' pri':''}" data-a="tvm" data-m="karte">On the TV</button></div>${S.map?thumb(S.map,1):'<p class="hint">No map yet.</p>'}<span class="btn fbtn" style="margin-top:8px">Choose map …<input type="file" accept="image/*" data-up="map"></span></article>
- <article class="card"><div class="ch"><h3>Recap</h3><button class="btn${tvMode==='rueckblick'?' pri':''}" data-a="tvm" data-m="rueckblick">On the TV</button></div>${(()=>{const r=recapFor(s);return r.text?`<p class="hint" style="margin:0">Shows “Previously on …” from ${esc(r.title)}. Player knowledge only.</p>`:'<p class="hint" style="margin:0">No recap yet. Write it under “Notes & archive → Recap for the players”.</p>'})()}</article>
+ <article class="card"><div class="ch"><h3>Recap</h3><button class="btn${tvMode==='rueckblick'?' pri':''}" data-a="tvm" data-m="rueckblick">On the TV</button></div>${(()=>{const r=recapFor(s);return r.text?`<p class="hint" style="margin:0">Shows the recap from “${esc(r.title)}”. Player knowledge only.</p>`:'<p class="hint" style="margin:0">No recap yet. Write it under “Notes & archive → Recap for the players”.</p>'})()}</article>
  <article class="card"><h2>Calendar</h2>${calBox()}</article>
  <article class="card"><h2>Faction clocks</h2>${clockMini()}</article>
  <article class="card"><h2>NPCs</h2>${npcs}</article>
@@ -731,7 +733,7 @@ function card(c,i){const on=i===K().turn,chips=Object.entries(c.cond).map(([k,v]
  <div class="hpw"><span class="hpt">${c.hp}/${c.max} HP${c.tmp?` <small>+${c.tmp} temp.</small>`:''}</span><div class="hb"><i class="${hpCls(c)}" style="width:${c.hp/c.max*100}%"></i>${c.tmp?`<em style="width:${tw}%"></em>`:''}</div></div>
  <div class="hpi"><input class="hpv" type="number" min="0" inputmode="numeric" placeholder="±" aria-label="Value for ${esc(c.name)}" title="Type a number, then Damage (or Enter) or Heal"><button class="btn" data-x="dmg" style="color:var(--red)">Damage</button><button class="btn" data-x="heal" style="color:var(--hp)">Heal</button></div>
  <div class="acts">${pips}<button class="r ${c.react?'u':''}" data-x="re" aria-label="Reaction" title="Reaction: click when used"></button></div>
- <div class="cnd">${chips}<select aria-label="Add condition" data-x="addc"><option value="">+ Condition</option>${CONDS.map(d=>`<option value="${d[0]}">${esc(d[1])}</option>`).join('')}</select></div>
+ ${chips?`<div class="cnd">${chips}</div>`:''}<div class="cnd"><select aria-label="Add condition" data-x="addc"><option value="">+ Condition</option>${CONDS.map(d=>`<option value="${d[0]}">${esc(d[1])}</option>`).join('')}</select></div>
  <details class="menu cmenu"><summary class="btn ic" aria-label="More actions for ${esc(c.name)}" title="More actions">⋯</summary><div class="mpop">
   <button class="btn ghost" data-x="tmp">Typed value as temporary HP</button><button class="btn ghost" data-x="up">▲ Move up in the order</button><button class="btn ghost" data-x="dn">▼ Move down in the order</button>
   <button class="btn ghost" data-x="tv">${c.tvoff?'Show on the TV':'Hide on the TV'}</button><button class="btn ghost warn" data-x="del">Remove from combat</button></div></details></article>`}
@@ -756,7 +758,7 @@ function fightView(){syncFromSheets();const k=K(),s=cur(),pl=L();
   <button class="btn pri" style="align-self:end">Add</button></form>
   <p class="hint">With a count &gt; 1 the copies are numbered. Empty initiative is rolled as d20 + Perception when sorting.</p></details></article></section>
  <aside class="stick"><article class="card">${qnBox(s,1)}</article><article class="card"><div class="ch"><h3>Log</h3>${k.list.length?`<button class="btn warn" data-a="endfight">${armed==='endfight'?'Really end?':'End combat'}</button>`:''}</div><ol class="fl">${k.log.map(l=>`<li class="${l.w?'w':''}">${esc(l.t)}</li>`).join('')}</ol></article>
- <article class="card"><div class="stabs"><button class="btn" data-a="side" data-t="sg" aria-pressed="${side==='sg'}">DCs</button><button class="btn" data-a="side" data-t="zu" aria-pressed="${side==='zu'}">Conditions</button><button class="btn" data-a="side" data-t="ak" aria-pressed="${side==='ak'}">Actions</button><button class="btn" data-a="side" data-t="rg" aria-pressed="${side==='rg'}">Rules</button></div>
+ <article class="card"><div class="stabs"><button class="btn" data-a="side" data-t="sg" aria-pressed="${side==='sg'}" title="Difficulty classes">DCs</button><button class="btn" data-a="side" data-t="zu" aria-pressed="${side==='zu'}">Conditions</button><button class="btn" data-a="side" data-t="ak" aria-pressed="${side==='ak'}">Actions</button><button class="btn" data-a="side" data-t="rg" aria-pressed="${side==='rg'}">Rules</button></div>
  ${side==='sg'?`<div class="scroll" style="max-height:320px;overflow:auto"><table class="sgt"><tr><th>Level</th><th class="n">DC</th><th>Spell level</th><th class="n">DC</th></tr>${SGL.map((v,l)=>`<tr class="${l===pl?'hl':''}"><td>${l}</td><td class="n">${v}</td><td>${l>=1&&l<=10?['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th'][l-1]:''}</td><td class="n">${l>=1&&l<=10?RANK[l-1]:''}</td></tr>`).join('')}</table></div>
   <h2 style="margin-top:14px">Simple DCs</h2><table class="sgt"><tr><td>Untrained</td><td class="n">10</td><td>Trained</td><td class="n">15</td></tr><tr><td>Expert</td><td class="n">20</td><td>Master</td><td class="n">30</td></tr><tr><td>Legendary</td><td class="n">40</td><td></td><td></td></tr></table>
   <h2 style="margin-top:14px">Adjustments</h2><table class="sgt"><tr><td>Incredibly easy</td><td class="n">−10</td><td>Hard</td><td class="n">+2</td></tr><tr><td>Very easy</td><td class="n">−5</td><td>Very hard</td><td class="n">+5</td></tr><tr><td>Easy</td><td class="n">−2</td><td>Incredibly hard</td><td class="n">+10</td></tr></table>

@@ -12,6 +12,12 @@ No installation, no account, no server, no internet needed. Download the file, o
 
 Both files start empty. Your campaign data stays in your browser and in the backup files you download yourself. Nothing is sent anywhere.
 
+![Combat: initiative, HP, actions and conditions at a glance](docs/en-kampf.png)
+
+![Play mode: scenes, read-aloud text, encounter, TV controls](docs/en-spielen.png)
+
+*Screenshots with made-up demo data. The download starts empty.*
+
 ## What it does
 
 **Prepare**

@@ -123,7 +123,8 @@ details.npc p{margin:4px 0}
 .c.on{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal),0 8px 24px #0003;transform:translateX(4px)}
 .c.ko{opacity:.7}.c.dead{opacity:.45}
 .c .ini{width:48px;text-align:center;font-weight:700;font-size:19px;padding:2px;min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
-.cn{flex:1 1 140px;line-height:1.2}
+.cn{flex:1 1 140px;min-width:0;line-height:1.2}
+.cn .stt{white-space:normal}
 .nm{font-size:16px}.tag{font-size:12px;padding:1px 7px;border-radius:99px;background:var(--line);white-space:nowrap}
 .tag.fo{background:light-dark(#f6dcdc,#4a1d22)}.tag.s{background:var(--tealbg)}.tag.w{background:light-dark(#fbe7c6,#4a3410)}
 .stt{font-size:13px;color:var(--mute);white-space:nowrap}.cn .stt{display:block}
@@ -141,6 +142,7 @@ details.npc p{margin:4px 0}
 .d.u{background:transparent}.d.x{border-style:dashed;border-color:var(--mute);background:transparent;opacity:.5}
 .r{width:22px;height:22px;margin-left:4px;border-radius:50%;border:2px solid var(--warnc);background:var(--warnc);padding:0;cursor:pointer}.r.u{background:transparent}
 .cnd{display:flex;flex-wrap:wrap;gap:4px;align-items:center;flex:0 1 auto}
+.c .cnd:has(.cc){order:9;flex:1 0 100%;padding-left:56px}
 .conds{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .cc{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:99px;padding:0 4px 0 10px;font-size:14px;background:var(--bg)}
 .cc b{font-variant-numeric:tabular-nums;min-width:12px;text-align:center}
@@ -150,7 +152,7 @@ details.npc p{margin:4px 0}
 .fsec>summary{cursor:pointer;font:700 16px Cinzel,Georgia,serif;padding:4px 0}
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .fg label{display:flex;flex-direction:column;font-size:13px;color:var(--mute)}
-.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.stabs .btn[aria-pressed=true]{background:var(--wine);color:#f7eef1;border-color:var(--wine)}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.stabs .btn{padding:5px 8px;font-size:14px}.stabs:has(.btn+.btn+.btn+.btn){gap:4px}.stabs .btn[aria-pressed=true]{background:var(--wine);color:#f7eef1;border-color:var(--wine)}
 .fl{font-size:14px;max-height:240px;overflow:auto;margin:0;padding-left:18px}
 .fl li{margin:2px 0}.fl .w{color:var(--warnc);font-weight:600}
 .cref dt{font-weight:700;margin-top:6px}.cref dd{margin:0 0 4px;font-size:15px}

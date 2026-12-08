@@ -12,6 +12,12 @@ Keine Installation, kein Konto, kein Server, kein Internet nötig. Datei herunte
 
 Beide Dateien starten leer. Deine Kampagnendaten bleiben in deinem Browser und in den Sicherungsdateien, die du selbst herunterlädst. Es wird nichts verschickt.
 
+![Kampf: Initiative, TP, Aktionen und Zustände auf einen Blick](docs/de-kampf.png)
+
+![Spielmodus: Szenen, Vorlesetext, Begegnung, TV-Steuerung](docs/de-spielen.png)
+
+*Bildschirmfotos mit ausgedachten Beispieldaten. Die Datei startet leer.*
+
 ## Was das Tool kann
 
 **Vorbereiten**
