@@ -1,0 +1,11 @@
+# Private Kampagnendaten – niemals hochladen / private campaign data – never commit
+privat/
+*sicherung*.html
+*backup*.html
+# Sicherungsdateien aus dem Tool / backups downloaded by the tool
+*_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].html
+
+# System
+.DS_Store
+Thumbs.db
+__pycache__/
